@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Existencia de la Persona Natural</title>
+    <!-- Iconos FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Fuentes Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ESTILOS VISUALES (Estructura "Procesos Emergentes") --- */
+        :root {
+            --primary: #1a237e; /* Azul Marino Institucional */
+            --secondary: #c6a700; /* Dorado sutil */
+            --accent: #0277bd; /* Azul claro para interacciones */
+            --bg-light: #f5f7fa;
+            --text-dark: #2c3e50;
+            --text-light: #ffffff;
+            --success: #2e7d32;
+            --error: #c62828;
+            --slide-padding: 40px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            height: 100vh;
+            overflow: hidden; 
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 1rem;
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        #presentation-container {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- SLIDES --- */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease;
+            padding: var(--slide-padding);
+            padding-bottom: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; 
+            align-items: center;
+            overflow-y: auto; 
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        .slide.centered {
+            justify-content: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 10;
+        }
+
+        .slide-content {
+            max-width: 1200px;
+            width: 100%;
+            margin: 20px auto 0 auto;
+            padding-bottom: 60px;
+        }
+
+        /* --- TIPOGRAFÍA DE SLIDES --- */
+        .slide h1 {
+            font-size: 2.8rem;
+            color: var(--primary);
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .slide h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            border-bottom: 3px solid var(--secondary);
+            display: inline-block;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+        }
+
+        .slide h3 {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-top: 25px;
+            border-left: 4px solid var(--secondary);
+            padding-left: 10px;
+        }
+
+        .text-block {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-align: justify;
+            color: #455a64;
+        }
+
+        .text-block ul, .text-block ol {
+            margin-left: 25px;
+            margin-top: 15px;
+        }
+        
+        .text-block li {
+            margin-bottom: 10px;
+        }
+
+        /* --- AUTOR EN PORTADA --- */
+        .author-badge {
+            margin-top: 50px;
+            background: white;
+            color: var(--primary);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 1px solid #eee;
+            display: inline-block;
+        }
+
+        /* --- NAVEGACIÓN --- */
+        .controls {
+            position: fixed;
+            bottom: 25px;
+            right: 30px;
+            z-index: 100;
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-nav {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-nav:hover {
+            background-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .btn-nav:disabled {
+            background-color: #cfd8dc;
+            cursor: not-allowed;
+        }
+
+        /* --- BARRA DE PROGRESO --- */
+        .progress-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background-color: #e0e0e0;
+            z-index: 100;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        /* --- COMPONENTE: MAPA MENTAL / CONCEPTUAL (CSS FLEXBOX) --- */
+        .mind-map-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 40px;
+            width: 100%;
+        }
+
+        .mm-node-main {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px 50px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(26, 35, 126, 0.3);
+            margin-bottom: 50px;
+            z-index: 2;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .mm-node-main::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            width: 3px;
+            height: 50px;
+            background-color: #b0bec5;
+        }
+
+        .mm-branches {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+            width: 100%;
+            position: relative;
+            flex-wrap: wrap;
+        }
+
+        .mm-branches::before {
+            content: '';
+            position: absolute;
+            top: -25px; 
+            left: 10%; 
+            right: 10%;
+            height: 3px;
+            background-color: #b0bec5;
+        }
+
+        .mm-node-child {
+            background-color: white;
+            border-top: 4px solid var(--accent);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+            position: relative;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .mm-node-child:hover {
+            transform: translateY(-8px);
+            border-color: var(--secondary);
+        }
+
+        .mm-node-child strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .mm-node-child::before {
+            content: '';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            width: 3px;
+            height: 25px;
+            background-color: #b0bec5;
+        }
+
+        /* --- ORGANIGRAMA EFECTOS --- */
+        .organigram-container { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 30px; }
+        .org-item { 
+            background: white; flex: 1; min-width: 45%; padding: 20px; border-radius: 10px; 
+            border-left: 5px solid var(--accent); box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+            display: flex; align-items: center; gap: 15px;
+        }
+        .org-item i { color: var(--accent); font-size: 2rem; }
+        .org-text h4 { margin: 0; color: var(--primary); font-size: 1.1rem; }
+        .org-text p { margin: 5px 0 0 0; font-size: 0.9rem; color: #555; }
+
+        /* --- COMPONENTE: FICHAS GIRATORIAS (FLIP CARDS) --- */
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            width: 280px;
+            height: 320px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-radius: 15px;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .flip-card-front {
+            background: white;
+            border: 1px solid #e0e0e0;
+        }
+
+        .flip-card-front i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            background: rgba(198, 167, 0, 0.1);
+            padding: 20px;
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .flip-card-front h3 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 1.4rem;
+        }
+
+        .flip-card-back {
+            background: linear-gradient(135deg, var(--primary) 0%, #0d47a1 100%);
+            color: white;
+            transform: rotateY(180deg);
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        /* --- COMPONENTE: GAMIFICACIÓN (DRAG & DROP) --- */
+        .game-area {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        .draggables-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            background: #e3f2fd;
+            padding: 30px;
+            border-radius: 15px;
+            min-height: 100px;
+            border: 2px dashed #90caf9;
+        }
+
+        .draggable {
+            background-color: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: grab;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.2s;
+        }
+
+        .draggable:hover {
+            transform: scale(1.05);
+        }
+
+        .draggable.dragging {
+            opacity: 0.5;
+            cursor: grabbing;
+        }
+
+        .drop-zones {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .drop-zone {
+            flex: 1;
+            min-width: 200px;
+            min-height: 250px;
+            border: 3px dashed #cfd8dc;
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #ffffff;
+            transition: all 0.3s;
+        }
+
+        .drop-zone h4 {
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        .drop-zone.hovered {
+            background-color: #e8eaf6;
+            border-color: var(--primary);
+            transform: scale(1.02);
+        }
+
+        .drop-zone.valid-drop {
+            border-color: var(--success);
+            background-color: #e8f5e9;
+        }
+
+        .success-msg {
+            display: none;
+            background-color: var(--success);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            animation: popIn 0.5s ease;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* --- ANIMACIONES DE ENTRADA --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translate3d(0, 30px, 0); }
+            to { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+
+        .slide.active .animate-in {
+            animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .slide h1 { font-size: 2rem; }
+            .slide h2 { font-size: 1.6rem; }
+            .mm-branches { flex-direction: column; align-items: center; }
+            .mm-branches::before { display: none; }
+            .mm-node-child::before { display: none; }
+            .mm-node-child { width: 100%; max-width: none; margin-bottom: 15px; }
+            .mm-node-main::after { display: none; }
+            .drop-zones { flex-direction: column; }
+            .drop-zone { width: 100%; min-height: 150px; }
+            .controls { justify-content: space-between; left: 20px; right: 20px; bottom: 20px; }
+            .btn-nav { padding: 10px 20px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="presentation-container">
+        <!-- BARRA DE PROGRESO -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <!-- === SLIDES (Contenido de la GUÍA.docx) === -->
+
+        <!-- Slide 1: Portada (Con Autor) -->
+        <div class="slide active centered">
+            <div class="slide-content animate-in">
+                <div style="text-align: center;">
+                    <div style="display: inline-block; padding: 20px; background: rgba(26, 35, 126, 0.05); border-radius: 50%; margin-bottom: 30px;">
+                        <i class="fa-solid fa-users-line fa-5x" style="color: var(--primary);"></i>
+                    </div>
+                    <h1>EXISTENCIA DE LA PERSONA NATURAL</h1>
+                    <div style="width: 100px; height: 4px; background: var(--secondary); margin: 20px auto;"></div>
+                    <h3 style="color: var(--text-dark); border: none; font-weight: 300;">Cuándo comenzamos y cuándo terminamos de existir para el Derecho</h3>
+                    
+                    <div class="author-badge">
+                        M.Sc. Alberto Mercado Carrasco
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Competencia Inicial -->
+        <div class="slide centered">
+            <div class="slide-content">
+                <h2 class="animate-in">Competencia inicial</h2>
+                <div class="text-block animate-in delay-1">
+                    <p>Al finalizar esta clase, el estudiante será capaz de identificar cuándo comienza y cuándo termina la personalidad jurídica de la persona natural, y explicar los efectos civiles ante escenarios de incertidumbre de vida o muerte, conforme al Código Civil, con apoyo del marco de la CPE y las reglas procesales relevantes de la Ley 439.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Activación Cognitiva -->
+        <div class="slide centered">
+            <div class="slide-content">
+                <h2 class="animate-in">Activación cognitiva previa</h2>
+                <div class="text-block animate-in delay-1" style="text-align: center;">
+                    <i class="fa-solid fa-dna fa-4x" style="color: var(--accent); margin-bottom: 20px;"></i>
+                    <h1 style="color: var(--text-dark); font-size: 2.2rem; margin: 30px 0; line-height: 1.4;">¿Para el Derecho, una persona existe exactamente desde el mismo momento en que existe biológicamente?</h1>
+                    <p style="font-style: italic; color: #78909c; font-size: 1.2rem;">"Esa distinción será el punto de partida para todo el análisis del Derecho Civil de personas."</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Caso Detonante -->
+        <div class="slide centered">
+            <div class="slide-content">
+                <h2 class="animate-in">Caso detonante</h2>
+                <div class="text-block animate-in delay-1">
+                    <div style="background: #e3f2fd; padding: 30px; border-radius: 10px; border-left: 6px solid var(--primary); margin-bottom: 30px;">
+                        <p style="font-size: 1.2rem; font-weight: 500;">
+                            Un hombre fallece dejando a su esposa embarazada. Dos meses después, la esposa desaparece sin dejar rastro. Pasan años sin noticias.
+                        </p>
+                    </div>
+                    
+                    <h3 style="border:none; padding:0; text-align: center;">La familia pregunta:</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                        <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                            <i class="fa-solid fa-baby" style="color: var(--accent);"></i> ¿El hijo existe jurídicamente?
+                        </div>
+                        <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                            <i class="fa-solid fa-person-dress" style="color: var(--accent);"></i> ¿La esposa sigue existiendo?
+                        </div>
+                        <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                            <i class="fa-solid fa-house-chimney" style="color: var(--accent);"></i> ¿Pueden repartirse los bienes?
+                        </div>
+                        <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                            <i class="fa-solid fa-gavel" style="color: var(--accent);"></i> ¿Qué puede hacer un juez?
+                        </div>
+                    </div>
+                    <p style="text-align: center; margin-top: 30px; font-weight: bold; color: var(--error);">Este caso no se resuelve con intuición. Se resuelve con categorías del Derecho Civil.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Conceptos Base (Fichas) -->
+        <div class="slide centered">
+            <div class="slide-content">
+                <h2>Conceptos base</h2>
+                <div class="text-block animate-in">
+                    <p>Antes de entrar a los artículos, fijemos el lenguaje técnico. El error típico es usar palabras comunes como categorías jurídicas.</p>
+                </div>
+                
+                <div class="cards-container animate-in delay-1">
+                    <!-- Ficha 1 -->
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="fa-solid fa-user"></i>
+                                <h3>Persona</h3>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>Centro de Imputación</h3>
+                                <p>No es sinónimo de "ser humano" biológico. Es el ser humano <strong>reconocido por el Derecho</strong> como centro de imputación de derechos y deberes.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Ficha 2 -->
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="fa-solid fa-hands-holding-circle"></i>
+                                <h3>Sujeto de Derecho</h3>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>Operatividad</h3>
+                                <p>No es un concepto moral, es operativo. Es quien puede ser titular de derechos, cargas y facultades (adquirir, heredar, obligarse).</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Ficha 3 -->
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="fa-solid fa-id-card"></i>
+                                <h3>Personalidad Jurídica</h3>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>Estatus</h3>
+                                <p>Es la <strong>aptitud</strong> para ser titular de derechos y deberes. No es "carácter" ni "temperamento", es un estatus jurídico.</p>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- Ficha 4 -->
+                     <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="fa-solid fa-scale-balanced"></i>
+                                <h3>Capacidad Jurídica</h3>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>CPE Art. 14.I</h3>
+                                <p>"Con arreglo a las leyes". El sistema civil define cómo se ingresa y cómo se sale de la personalidad.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: V. Nacimiento y Concepción -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Nacimiento y concepción</h2>
+                <div class="text-block animate-in">
+                    <p>El Derecho no mide biología, <strong>atribuye</strong> personalidad conforme a reglas.</p>
+                </div>
+                
+                <div style="display: flex; gap: 30px; margin-top: 30px; flex-wrap: wrap;" class="animate-in delay-1">
+                    <div style="flex: 1; background: white; padding: 30px; border-radius: 10px; border-top: 5px solid var(--primary); box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <i class="fa-solid fa-baby fa-3x" style="color: var(--primary);"></i>
+                        </div>
+                        <h3 style="margin-top:0; border: none; padding: 0; text-align: center; color: var(--primary);">Nacimiento</h3>
+                        <p style="margin-top: 15px;">Hecho que marca la entrada al mundo jurídico como persona plena. La razón es técnica: el Derecho necesita un hecho <strong>objetivable</strong> para fijar titularidad sin condición.</p>
+                    </div>
+
+                    <div style="flex: 1; background: white; padding: 30px; border-radius: 10px; border-top: 5px solid var(--accent); box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <i class="fa-solid fa-seedling fa-3x" style="color: var(--accent);"></i>
+                        </div>
+                        <h3 style="margin-top:0; border: none; padding: 0; text-align: center; color: var(--accent);">Concepción</h3>
+                        <p style="margin-top: 15px;"><strong>Concebido:</strong> Ser humano en gestación, no nacido. El Derecho protege intereses <em>antes</em> del nacimiento, pero sin equipararlo totalmente a la persona nacida.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: V.3 Desarme del Art. 1 -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Desarme del art. 1 Código Civil</h2>
+                <div class="text-block animate-in">
+                    <p>Pieza por pieza, la ingeniería jurídica del inicio de la vida:</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 20px;" class="animate-in delay-1">
+                    <div style="background: #fff; padding: 20px; border-radius: 10px; border-left: 5px solid var(--primary); box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <h4 style="color: var(--primary);">a) Regla General</h4>
+                        <p><em>"El nacimiento señala el comienzo de la personalidad".</em><br>No se presume. Se requiere el hito verificable del <strong>nacimiento con vida</strong>.</p>
+                    </div>
+                    <div style="background: #fff; padding: 20px; border-radius: 10px; border-left: 5px solid var(--secondary); box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <h4 style="color: #f9a825;">b) Regla Protectora</h4>
+                        <p><em>"Al que está por nacer se lo considera nacido para todo lo que pudiera favorecerle".</em><br>Crea una <strong>expectativa jurídica protegida</strong> (ej. herencias), no titularidad plena.</p>
+                    </div>
+                    <div style="background: #fff; padding: 20px; border-radius: 10px; border-left: 5px solid var(--error); box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <h4 style="color: var(--error);">c) Condición de Consolidación</h4>
+                        <p><em>"...para ser tenido como persona basta nacer con vida".</em><br>Si no nace vivo, la expectativa cae y nunca existió jurídicamente.</p>
+                    </div>
+                    <div style="background: #fff; padding: 20px; border-radius: 10px; border-left: 5px solid var(--accent); box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <h4 style="color: var(--accent);">d) Presunción</h4>
+                        <p>El nacimiento con vida se presume salvo prueba contraria. Es indiferente el modo (natural o quirúrgico).</p>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px; padding: 15px; background: #e3f2fd; border-radius: 8px; text-align: center; font-weight: bold; color: var(--primary);" class="animate-in delay-2">
+                    APLICACIÓN AL CASO: El hijo concebido tiene derechos "reservados", pero solo será dueño si nace vivo.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Muerte y Ausencia (Mapa Mental REESTRUCTURADO) -->
+        <div class="slide centered">
+            <div class="slide-content">
+                <h2>Fin de la personalidad y ausencia</h2>
+                
+                <div class="mind-map-wrapper animate-in delay-1">
+                    <div class="mm-node-main">FIN DE LA EXISTENCIA</div>
+                    
+                    <div class="mm-branches">
+                        <div class="mm-node-child" style="border-top-color: #000;">
+                            <i class="fa-solid fa-skull fa-2x" style="color: #333; margin-bottom:10px;"></i>
+                            <strong>Muerte (Fin)</strong>
+                            <small>Art. 2.I CC. Hecho comprobado (cadáver). Extingue personalidad.</small>
+                        </div>
+                        <div class="mm-node-child" style="border-top-color: #fbc02d;">
+                            <i class="fa-solid fa-person-circle-question fa-2x" style="color: var(--secondary); margin-bottom:10px;"></i>
+                            <strong>Ausencia</strong>
+                            <small>Art. 31 CC. Incertidumbre. No es muerte. Se administra y conserva.</small>
+                        </div>
+                        <div class="mm-node-child" style="border-top-color: #c62828;">
+                            <i class="fa-solid fa-users-slash fa-2x" style="color: var(--error); margin-bottom:10px;"></i>
+                            <strong>Conmoriencia</strong>
+                            <small>Art. 2.II CC. Muertes múltiples sin orden probado. Se asumen simultáneas.</small>
+                        </div>
+                         <div class="mm-node-child" style="border-top-color: #2e7d32;">
+                            <i class="fa-solid fa-clock-rotate-left fa-2x" style="color: var(--success); margin-bottom:10px;"></i>
+                            <strong>Premoriencia</strong>
+                            <small>Orden de muertes probado científicamente. Determina sucesión.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Muerte Presunta (Ecosistema) -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Declaración de muerte presunta</h2>
+                <div class="text-block animate-in">
+                    <p>Cuando la incertidumbre se prolonga demasiado, el derecho debe dar una solución definitiva.</p>
+                </div>
+
+                <div class="mind-map-wrapper animate-in delay-1">
+                    <div class="mm-node-main" style="margin-bottom: 20px;">MUERTE PRESUNTA (ART. 39)</div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; width: 100%;">
+                        <div style="background: white; padding: 25px; border-radius: 10px; border-left: 5px solid var(--primary); box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                            <h4 style="color: var(--primary);">La Regla de Tiempo</h4>
+                            <p>Transcurridos <strong>5 años</strong> desde la última noticia, se puede pedir judicialmente.</p>
+                        </div>
+                        <div style="background: white; padding: 25px; border-radius: 10px; border-left: 5px solid var(--accent); box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                            <h4 style="color: var(--accent);">Naturaleza</h4>
+                            <p>Es una <strong>declaración judicial</strong> (Sentencia) que habilita efectos similares a la muerte real.</p>
+                        </div>
+                        <div style="background: white; padding: 25px; border-radius: 10px; border-left: 5px solid var(--secondary); box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                            <h4 style="color: var(--secondary);">Fecha Presunta (Art. 41)</h4>
+                            <p>El juez fija la fecha en la sentencia. Es vital para el cómputo de la sucesión.</p>
+                        </div>
+                        <div style="background: white; padding: 25px; border-radius: 10px; border-left: 5px solid var(--error); box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                            <h4 style="color: var(--error);">Requisitos (Art. 42)</h4>
+                            <p>Exige garantías y publicidad porque afecta derechos de terceros (acreedores, herederos).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Efectos Civiles (Organigrama) -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Efectos civiles</h2>
+                <p class="animate-in text-block">Impacto en el ecosistema jurídico:</p>
+                
+                <div class="organigram-container animate-in delay-1">
+                    <!-- Item 1 -->
+                    <div class="org-item">
+                        <i class="fa-solid fa-check-circle" style="color: var(--success);"></i>
+                        <div class="org-text">
+                            <h4>Inicio Titularidad</h4>
+                            <p>Nacimiento (Art 1). Antes, solo expectativa.</p>
+                        </div>
+                    </div>
+                    <!-- Item 2 -->
+                    <div class="org-item">
+                        <i class="fa-solid fa-skull" style="color: #333;"></i>
+                        <div class="org-text">
+                            <h4>Muerte Real</h4>
+                            <p>Extinción personalidad. Apertura sucesión.</p>
+                        </div>
+                    </div>
+                    <!-- Item 3 -->
+                    <div class="org-item">
+                        <i class="fa-solid fa-clock" style="color: var(--secondary);"></i>
+                        <div class="org-text">
+                            <h4>Ausencia</h4>
+                            <p>Conservación y curador. <em>No es muerte.</em></p>
+                        </div>
+                    </div>
+                    <!-- Item 4 -->
+                    <div class="org-item">
+                        <i class="fa-solid fa-file-contract" style="color: var(--primary);"></i>
+                        <div class="org-text">
+                            <h4>Muerte Presunta</h4>
+                            <p>Efectos de muerte, reversibles si reaparece.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Gamificación (Drag & Drop) -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Actividad de repaso</h2>
+                <p>Arrastra el concepto a la categoría correcta.</p>
+
+                <div class="game-area animate-in">
+                    <div class="draggables-container">
+                        <div class="draggable" draggable="true" id="d1">Nacimiento con Vida</div>
+                        <div class="draggable" draggable="true" id="d2">Muerte Real (Cadáver)</div>
+                        <div class="draggable" draggable="true" id="d3">Desaparecido (Curador)</div>
+                        <div class="draggable" draggable="true" id="d4">Fallecimiento Presunto (5 años)</div>
+                        <div class="draggable" draggable="true" id="d5">Orden de muertes (Conmoriencia)</div>
+                    </div>
+
+                    <div class="drop-zones">
+                        <div class="drop-zone" data-type="inicio">
+                            <i class="fa-solid fa-baby fa-3x" style="color: var(--success); margin-bottom: 10px;"></i>
+                            <h4>Inicio Personalidad</h4>
+                        </div>
+                        <div class="drop-zone" data-type="fin">
+                            <i class="fa-solid fa-skull fa-3x" style="color: #333; margin-bottom: 10px;"></i>
+                            <h4>Fin Personalidad</h4>
+                        </div>
+                        <div class="drop-zone" data-type="incertidumbre">
+                            <i class="fa-solid fa-circle-question fa-3x" style="color: var(--secondary); margin-bottom: 10px;"></i>
+                            <h4>Incertidumbre / Gestión</h4>
+                        </div>
+                        <div class="drop-zone" data-type="orden">
+                            <i class="fa-solid fa-sort fa-3x" style="color: var(--accent); margin-bottom: 10px;"></i>
+                            <h4>Orden Sucesorio</h4>
+                        </div>
+                    </div>
+                    <div class="success-msg" id="success-msg"><i class="fa-solid fa-star"></i> ¡Excelente! Has clasificado correctamente.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTROLES -->
+        <div class="controls">
+            <button class="btn-nav" id="prevBtn" onclick="prevSlide()"><i class="fa-solid fa-chevron-left"></i> Anterior</button>
+            <button class="btn-nav" id="nextBtn" onclick="nextSlide()">Siguiente <i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+
+    </div>
+
+    <script>
+        // --- LÓGICA DE NAVEGACIÓN ---
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const progressBar = document.getElementById('progress-bar');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === index) {
+                    slide.classList.add('active');
+                    // Reiniciar animaciones
+                    const animatedElements = slide.querySelectorAll('.animate-in');
+                    animatedElements.forEach(el => {
+                        el.style.animation = 'none';
+                        el.offsetHeight; /* trigger reflow */
+                        el.style.animation = null; 
+                    });
+                }
+            });
+            updateProgress();
+            updateButtons();
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+                window.scrollTo(0,0);
+                slides[currentSlide].scrollTop = 0;
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+                window.scrollTo(0,0);
+                slides[currentSlide].scrollTop = 0;
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentSlide + 1) / slides.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        function updateButtons() {
+            prevBtn.disabled = currentSlide === 0;
+            if (currentSlide === 0) {
+                prevBtn.style.opacity = "0.5";
+            } else {
+                prevBtn.style.opacity = "1";
+            }
+
+            nextBtn.disabled = currentSlide === slides.length - 1;
+            if (currentSlide === slides.length - 1) {
+                nextBtn.innerHTML = 'Finalizar <i class="fa-solid fa-check"></i>';
+                nextBtn.style.backgroundColor = 'var(--success)';
+            } else {
+                nextBtn.innerHTML = 'Siguiente <i class="fa-solid fa-chevron-right"></i>';
+                nextBtn.style.backgroundColor = 'var(--primary)';
+            }
+        }
+
+        // Event Listeners Teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        // --- LÓGICA DRAG & DROP (GAMIFICACIÓN) ---
+        const draggables = document.querySelectorAll('.draggable');
+        const dropZones = document.querySelectorAll('.drop-zone');
+        const successMsg = document.getElementById('success-msg');
+
+        // Mapeo de respuestas correctas
+        const correctAnswers = {
+            'd1': 'inicio',        // Nacimiento -> Inicio
+            'd2': 'fin',           // Muerte Real -> Fin
+            'd3': 'incertidumbre', // Desaparecido -> Incertidumbre
+            'd4': 'incertidumbre', // Presunta -> Incertidumbre
+            'd5': 'orden'          // Conmoriencia -> Orden
+        };
+
+        let correctCount = 0;
+
+        draggables.forEach(draggable => {
+            draggable.addEventListener('dragstart', (e) => {
+                draggable.classList.add('dragging');
+                e.dataTransfer.setData('text/plain', draggable.id);
+            });
+
+            draggable.addEventListener('dragend', () => {
+                draggable.classList.remove('dragging');
+            });
+        });
+
+        dropZones.forEach(zone => {
+            zone.addEventListener('dragover', e => {
+                e.preventDefault();
+                zone.classList.add('hovered');
+            });
+
+            zone.addEventListener('dragleave', e => {
+                zone.classList.remove('hovered');
+            });
+
+            zone.addEventListener('drop', e => {
+                e.preventDefault();
+                zone.classList.remove('hovered');
+                
+                const id = e.dataTransfer.getData('text/plain');
+                const draggable = document.getElementById(id);
+                
+                if (!draggable) return;
+
+                const zoneType = zone.getAttribute('data-type');
+
+                if (correctAnswers[id] === zoneType) {
+                    zone.appendChild(draggable);
+                    draggable.style.background = '#e8f5e9';
+                    draggable.style.borderColor = '#2e7d32';
+                    draggable.style.color = '#1b5e20';
+                    draggable.innerHTML += ' <i class="fa-solid fa-check"></i>';
+                    draggable.draggable = false;
+                    draggable.style.cursor = 'default';
+                    
+                    zone.classList.add('valid-drop');
+                    setTimeout(() => zone.classList.remove('valid-drop'), 500);
+
+                    correctCount++;
+                    
+                    if (correctCount === 5) {
+                        successMsg.style.display = 'block';
+                    }
+                } else {
+                    draggable.style.background = '#ffebee';
+                    draggable.style.borderColor = '#c62828';
+                    
+                    draggable.animate([
+                        { transform: 'translateX(0)' },
+                        { transform: 'translateX(-5px)' },
+                        { transform: 'translateX(5px)' },
+                        { transform: 'translateX(0)' }
+                    ], { duration: 300 });
+
+                    setTimeout(() => {
+                        draggable.style.background = 'white';
+                        draggable.style.borderColor = 'var(--primary)';
+                    }, 800);
+                }
+            });
+        });
+
+        // Inicializar
+        showSlide(0);
+
+    </script>
+</body>
+</html>
